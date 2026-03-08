@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=tm010_campaign
-#SBATCH --partition=compute
+#SBATCH --partition=shared
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
@@ -9,15 +9,15 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 
-set -euo pipefail
+set -eo pipefail
 
 cd /home/nbidault/rf-track
+
 mkdir -p logs outputs
 
-if [[ -f "$HOME/.bashrc" ]]; then
-  source "$HOME/.bashrc"
-fi
 source /home/nbidault/venvs/rftrack/bin/activate
+
+export PYTHONUNBUFFERED=1
 
 echo "SLURM_JOB_ID=$SLURM_JOB_ID"
 echo "SLURM_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK"
@@ -77,8 +77,8 @@ COMMON_BASE=(
   --phase_scan_max 360
   --phase_scan_n 90
   --phase_scan_n_part 20
-  --emission_phase_range 90.0
-  --emission_phase_start 45.0
+  --emission_phase_range 180.0
+  --emission_phase_start 0.0
   --phase_deg 0.0
   --screen_t0_mode unset
   --screen_t0_manual_mm_c 0.0
